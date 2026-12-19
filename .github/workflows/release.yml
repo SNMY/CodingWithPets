@@ -1,0 +1,48 @@
+name: Build macOS DMG
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build, test & package Universal DMG
+        run: |
+          bash scripts/test.sh
+          bash scripts/package_dmg.sh
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrismPet-Universal-DMG
+          path: dist/*.dmg
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' dist/PrismPet.app/Contents/Info.plist)"
+          TAG="v${VER}"
+          DMG="dist/PrismPet-${TAG}-Universal.dmg"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [[ "$GITHUB_REF" == refs/tags/v* || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+              gh release upload "$TAG" "$DMG" --clobber
+            fi
+          else
+            gh release create "$TAG" "$DMG" \
+              --title "PrismPet ${TAG}" \
+              --notes "macOS 通用安装包（Apple Silicon + Intel），需 macOS 13.0+。"
+          fi
