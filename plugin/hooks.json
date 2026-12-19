@@ -1,0 +1,37 @@
+{
+  "prism-pet-bridge": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./bin/prism-pet-notify",
+        "timeout": 3
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./bin/prism-pet-notify",
+        "timeout": 3
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./bin/prism-pet-notify",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./bin/prism-pet-notify",
+        "timeout": 3
+      }
+    ]
+  }
+}

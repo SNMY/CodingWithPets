@@ -1,0 +1,22 @@
+# Build & bundle artifacts
+dist/
+.build/
+.swiftpm/
+*.o
+*.dSYM/
+verify_v5_bin
+
+# Offline raw sprite sheets (sliced outputs in assets/sprites/ are tracked)
+raw_sheets/
+
+# macOS & editor metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.swp
+*~
+.vscode/
+.idea/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/

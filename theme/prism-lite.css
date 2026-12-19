@@ -1,0 +1,727 @@
+/*
+ * PrismPet Holistic Design System v7.0 — Unified 5-Tier Tonal Surface Architecture for Google Antigravity
+ * Pure Static CSS (0 WebGL, 0 rAF loops, 0 full-screen blur).
+ *
+ * Architectural Grammar (One Shared Elevation Scale Across Host & PrismPet):
+ *   --pp-s0 : Outer Frame & Left Conversation Sidebar (`--sidebar`, `--onyx-frame`, `--shell-canvas`)
+ *   --pp-s1 : Serene Main Reading Sheet (`--background`, `--content`, `.agy-sheet`) — AI prose breathes borderlessly here!
+ *   --pp-s2 : Half-Step Inlaid Content Cards (`pre`, `.agy-md-table`, `step-plan`, `artifact-card`, `entity-pill`, Active Sidebar Row)
+ *   --pp-s3 : Interactive Focal Surfaces (`.surface-composer-card` & tactile `.agy-user-bubble` with outer frame reset)
+ *   --pp-s4 : Floating Popovers (Host Menus, Quote Pills, Tooltips, `#pp-director-bubble`, `#pp-settings-popover`)
+ */
+
+html[data-prism-pet-theme] {
+  --pp-r-sm: 6px;
+  --pp-r-md: 10px;
+  --pp-r-lg: 14px;
+  --pp-r-xl: 16px;
+  --pp-mono: 'JetBrains Mono', 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, ui-monospace, monospace;
+  --nux-radius-md: 10px !important;
+  --nux-radius-lg: 13px !important;
+  --nux-radius-xl: 16px !important;
+  --nux-radius-2xl: 18px !important;
+}
+
+/* ==================== 1. Warm Charcoal ("dark") ==================== */
+html[data-prism-pet-theme="dark"],
+html[data-prism-pet-theme="dark"] > body,
+html[data-prism-pet-theme="dark"] .monaco-workbench {
+  color-scheme: dark !important;
+  --pp-s0: #10100F;
+  --pp-s1: #151413;
+  --pp-s2: #1C1B18;
+  --pp-s3: #201E1B;
+  --pp-s4: #26231F;
+  --pp-b1: rgba(245, 238, 226, 0.082);
+  --pp-b2: rgba(245, 238, 226, 0.135);
+  --pp-hi: inset 0 1px 0 rgba(255, 252, 245, 0.06);
+  --pp-hover: rgba(245, 238, 226, 0.055);
+  --pp-hover-solid: #191816;
+  --pp-menu-hover: #302C26;
+  --pp-pill-bg: rgba(245, 238, 226, 0.065);
+  --pp-bubble-bg: #211F1B;
+  --pp-card-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.48);
+  --pp-shadow-float: 0 12px 30px -8px rgba(0, 0, 0, 0.65), 0 2px 8px -2px rgba(0, 0, 0, 0.42);
+  --pp-scroll: rgba(245, 240, 230, 0.18);
+  --pp-scroll-hover: rgba(245, 240, 230, 0.34);
+
+  --foreground: #F2EFE9 !important;
+  --secondary-foreground: #D5CFC4 !important;
+  --muted-foreground: #9E988D !important;
+  --placeholder: #736D63 !important;
+  --sidebar-foreground: #EAE6DF !important;
+  --accent: #2B2823 !important;
+  --accent-foreground: #FAF8F4 !important;
+  --secondary: #23211D !important;
+  --muted: #1B1A17 !important;
+  --error: #E5534B !important;
+  --warning: #E5A93B !important;
+  --success: #56A87E !important;
+}
+
+/* ==================== 2. Warm Alabaster ("light") ==================== */
+html[data-prism-pet-theme="light"],
+html[data-prism-pet-theme="light"] > body,
+html[data-prism-pet-theme="light"] .monaco-workbench {
+  color-scheme: light !important;
+  --pp-s0: #EAE5DB;
+  --pp-s1: #F5F2EB;
+  --pp-s2: #FCFBF8;
+  --pp-s3: #FFFFFF;
+  --pp-s4: #FFFFFF;
+  --pp-b1: rgba(42, 32, 20, 0.095);
+  --pp-b2: rgba(42, 32, 20, 0.145);
+  --pp-hi: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --pp-hover: rgba(42, 32, 20, 0.052);
+  --pp-hover-solid: #E2DDD2;
+  --pp-menu-hover: #ECE7DC;
+  --pp-pill-bg: rgba(42, 32, 20, 0.055);
+  --pp-bubble-bg: #ECE7DC;
+  --pp-card-shadow: 0 2px 8px -4px rgba(36, 26, 14, 0.08);
+  --pp-shadow-float: 0 12px 28px -8px rgba(32, 24, 14, 0.18), 0 2px 6px -1px rgba(32, 24, 14, 0.08);
+  --pp-scroll: rgba(42, 32, 20, 0.18);
+  --pp-scroll-hover: rgba(42, 32, 20, 0.34);
+
+  --foreground: #1C1814 !important;
+  --secondary-foreground: #3D362E !important;
+  --muted-foreground: #62594E !important;
+  --placeholder: #7A7064 !important;
+  --sidebar-foreground: #241F19 !important;
+  --accent: #E6E0D3 !important;
+  --accent-foreground: #17130F !important;
+  --secondary: #ECE8DF !important;
+  --muted: #EDEAE1 !important;
+  --error: #DC2626 !important;
+  --warning: #D97706 !important;
+  --success: #15803D !important;
+}
+
+/* ==================== 3. Vintage Parchment ("parchment") ==================== */
+html[data-prism-pet-theme="parchment"],
+html[data-prism-pet-theme="parchment"] > body,
+html[data-prism-pet-theme="parchment"] .monaco-workbench {
+  color-scheme: light !important;
+  --pp-s0: #E4D9C2;
+  --pp-s1: #F0E7D5;
+  --pp-s2: #F8F2E4;
+  --pp-s3: #FCF8EE;
+  --pp-s4: #FDF9F0;
+  --pp-b1: rgba(68, 48, 24, 0.115);
+  --pp-b2: rgba(68, 48, 24, 0.175);
+  --pp-hi: inset 0 1px 0 rgba(255, 253, 247, 0.88);
+  --pp-hover: rgba(68, 48, 24, 0.062);
+  --pp-hover-solid: #DDD0B6;
+  --pp-menu-hover: #E7D9BE;
+  --pp-pill-bg: rgba(68, 48, 24, 0.068);
+  --pp-bubble-bg: #E5D9C0;
+  --pp-card-shadow: 0 2px 9px -4px rgba(58, 40, 18, 0.11);
+  --pp-shadow-float: 0 12px 28px -8px rgba(58, 40, 18, 0.22), 0 2px 7px -1px rgba(58, 40, 18, 0.10);
+  --pp-scroll: rgba(66, 46, 24, 0.22);
+  --pp-scroll-hover: rgba(66, 46, 24, 0.38);
+
+  --foreground: #261D14 !important;
+  --secondary-foreground: #413324 !important;
+  --muted-foreground: #665440 !important;
+  --placeholder: #7D6A54 !important;
+  --sidebar-foreground: #2B2117 !important;
+  --accent: #E2D3B7 !important;
+  --accent-foreground: #1F160E !important;
+  --secondary: #E6DBC4 !important;
+  --muted: #E8DEC8 !important;
+  --error: #C23B2B !important;
+  --warning: #B86B11 !important;
+  --success: #256F46 !important;
+}
+
+/* ==================== 4. Deep Forest Moss ("forest-dark") ==================== */
+html[data-prism-pet-theme="forest-dark"],
+html[data-prism-pet-theme="forest-dark"] > body,
+html[data-prism-pet-theme="forest-dark"] .monaco-workbench {
+  color-scheme: dark !important;
+  --pp-s0: #0C1310;
+  --pp-s1: #111915;
+  --pp-s2: #16221C;
+  --pp-s3: #1A2821;
+  --pp-s4: #1F3027;
+  --pp-b1: rgba(202, 236, 214, 0.088);
+  --pp-b2: rgba(202, 236, 214, 0.145);
+  --pp-hi: inset 0 1px 0 rgba(230, 250, 238, 0.06);
+  --pp-hover: rgba(202, 236, 214, 0.058);
+  --pp-hover-solid: #121C17;
+  --pp-menu-hover: #273D31;
+  --pp-pill-bg: rgba(202, 236, 214, 0.07);
+  --pp-bubble-bg: #1B2A22;
+  --pp-card-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.52);
+  --pp-shadow-float: 0 12px 30px -8px rgba(0, 0, 0, 0.68), 0 2px 8px -2px rgba(0, 0, 0, 0.44);
+  --pp-scroll: rgba(206, 238, 218, 0.20);
+  --pp-scroll-hover: rgba(206, 238, 218, 0.36);
+
+  --foreground: #E7F2EB !important;
+  --secondary-foreground: #C8DDD0 !important;
+  --muted-foreground: #92AA9B !important;
+  --placeholder: #678072 !important;
+  --sidebar-foreground: #DFECE4 !important;
+  --accent: #24382D !important;
+  --accent-foreground: #F2FAF5 !important;
+  --secondary: #1D2D25 !important;
+  --muted: #16231D !important;
+  --error: #EB5E55 !important;
+  --warning: #E6B34B !important;
+  --success: #52C48C !important;
+}
+
+/* ==================== 5. Morning Matcha ("forest-light") ==================== */
+html[data-prism-pet-theme="forest-light"],
+html[data-prism-pet-theme="forest-light"] > body,
+html[data-prism-pet-theme="forest-light"] .monaco-workbench {
+  color-scheme: light !important;
+  --pp-s0: #DFECE1;
+  --pp-s1: #ECF4EE;
+  --pp-s2: #F6FBF7;
+  --pp-s3: #FBFEFB;
+  --pp-s4: #FCFFFC;
+  --pp-b1: rgba(22, 52, 34, 0.098);
+  --pp-b2: rgba(22, 52, 34, 0.15);
+  --pp-hi: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --pp-hover: rgba(22, 52, 34, 0.055);
+  --pp-hover-solid: #D5E5D8;
+  --pp-menu-hover: #DAE9DD;
+  --pp-pill-bg: rgba(22, 52, 34, 0.058);
+  --pp-bubble-bg: #DFEDE2;
+  --pp-card-shadow: 0 2px 8px -4px rgba(18, 46, 28, 0.08);
+  --pp-shadow-float: 0 12px 28px -8px rgba(18, 46, 28, 0.17), 0 2px 6px -1px rgba(18, 46, 28, 0.08);
+  --pp-scroll: rgba(22, 52, 34, 0.20);
+  --pp-scroll-hover: rgba(22, 52, 34, 0.36);
+
+  --foreground: #142219 !important;
+  --secondary-foreground: #2A3F31 !important;
+  --muted-foreground: #4E6656 !important;
+  --placeholder: #667E6E !important;
+  --sidebar-foreground: #18281E !important;
+  --accent: #D7E6DA !important;
+  --accent-foreground: #101E15 !important;
+  --secondary: #E2EEE4 !important;
+  --muted: #E4F0E6 !important;
+  --error: #D63636 !important;
+  --warning: #C8710E !important;
+  --success: #15803D !important;
+}
+
+/* ==================== Accents (4 Tones across Dark & Light Schemes) ==================== */
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="iris"],
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="iris"] > body {
+  --primary: #A58AF8 !important; --primary-foreground: #FFFFFF !important; --link: #BBA6FF !important;
+}
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="iris"],
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="iris"] > body {
+  --primary: #7C3AED !important; --primary-foreground: #FFFFFF !important; --link: #6D28D9 !important;
+}
+
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="amber"],
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="amber"] > body {
+  --primary: #F2B84B !important; --primary-foreground: #14120E !important; --link: #F6CB75 !important;
+}
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="amber"],
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="amber"] > body {
+  --primary: #D97706 !important; --primary-foreground: #FFFFFF !important; --link: #B45309 !important;
+}
+
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="cobalt"],
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="cobalt"] > body {
+  --primary: #669DF6 !important; --primary-foreground: #FFFFFF !important; --link: #8AB4F8 !important;
+}
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="cobalt"],
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="cobalt"] > body {
+  --primary: #2563EB !important; --primary-foreground: #FFFFFF !important; --link: #1D4ED8 !important;
+}
+
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="emerald"],
+html[data-prism-pet-scheme="dark"][data-prism-pet-accent="emerald"] > body {
+  --primary: #52C48C !important; --primary-foreground: #0E1913 !important; --link: #70D9A5 !important;
+}
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="emerald"],
+html[data-prism-pet-scheme="light"][data-prism-pet-accent="emerald"] > body {
+  --primary: #15803D !important; --primary-foreground: #FFFFFF !important; --link: #166534 !important;
+}
+
+/* ==================== Unified Token Binding (CSS Vars + Tailwind v4 `--color-*` + VSCode/SDK) ==================== */
+html[data-prism-pet-theme],
+html[data-prism-pet-theme] > body,
+html[data-prism-pet-theme] .monaco-workbench {
+  --sidebar: var(--pp-s0) !important;
+  --sidebar-muted: var(--pp-hover) !important;
+  --sidebar-secondary: var(--pp-s2) !important;
+  --background: var(--pp-s1) !important;
+  --content: var(--pp-s1) !important;
+  --shell: var(--pp-s1) !important;
+  --body-background: var(--pp-s1) !important;
+  --card: var(--pp-s3) !important;
+  --card-foreground: var(--foreground) !important;
+  --popover: var(--pp-s4) !important;
+  --popover-foreground: var(--foreground) !important;
+  --border: var(--pp-b1) !important;
+  --card-border: var(--pp-b2) !important;
+  --input: var(--pp-b2) !important;
+  --ring: color-mix(in srgb, var(--primary) 38%, transparent) !important;
+
+  /* Tailwind v4 `--color-*` direct aliases so zero host cards leak default slate/white! */
+  --color-background: var(--pp-s1) !important;
+  --color-foreground: var(--foreground) !important;
+  --color-sidebar: var(--pp-s0) !important;
+  --color-sidebar-foreground: var(--sidebar-foreground) !important;
+  --color-sidebar-muted: var(--pp-hover) !important;
+  --color-sidebar-secondary: var(--pp-s2) !important;
+  --color-card: var(--pp-s2) !important;
+  --color-card-foreground: var(--foreground) !important;
+  --color-card-border: var(--pp-b2) !important;
+  --color-popover: var(--pp-s4) !important;
+  --color-popover-foreground: var(--foreground) !important;
+  --color-border: var(--pp-b1) !important;
+  --color-muted: var(--muted) !important;
+  --color-muted-foreground: var(--muted-foreground) !important;
+  --color-secondary: var(--secondary) !important;
+  --color-secondary-foreground: var(--secondary-foreground) !important;
+  --color-accent: var(--accent) !important;
+  --color-accent-foreground: var(--accent-foreground) !important;
+  --color-primary: var(--primary) !important;
+  --color-primary-foreground: var(--primary-foreground) !important;
+
+  --pp-glass-bg: var(--pp-s4);
+  --pp-glass-border: var(--pp-b2);
+  --pp-menu-bg: var(--pp-s4);
+  --pp-tonal-3: var(--pp-s2);
+  --pp-tonal-4: var(--pp-s4);
+  --pp-code-bg: var(--pp-s2);
+  --pp-bubble-border: color-mix(in srgb, var(--primary) 14%, var(--pp-b2));
+  --pp-bubble-shadow: var(--pp-hi), var(--pp-card-shadow);
+
+  --glass: var(--pp-s4) !important;
+  --glass-border: var(--pp-b2) !important;
+  --onyx-frame: var(--pp-s0) !important;
+  --onyx-well: var(--pp-s1) !important;
+  --onyx-raised: var(--pp-s2) !important;
+  --onyx-selected: var(--pp-s2) !important;
+  --onyx-hover: var(--pp-hover) !important;
+  --onyx-key: var(--pp-s2) !important;
+  --shell-canvas: var(--pp-s0) !important;
+  --card-edge: var(--pp-b2) !important;
+  --sash-line: var(--pp-b1) !important;
+  --rt-color-dark: var(--pp-s4) !important;
+  --rt-color-white: var(--foreground) !important;
+
+  --sdk-color-surface: var(--pp-s2) !important;
+  --sdk-color-canvas: var(--pp-s0) !important;
+  --sdk-toolbar-bg: var(--pp-s2) !important;
+  --sdk-sidebar-bg: var(--pp-s0) !important;
+  --sdk-primary: var(--primary) !important;
+  --sdk-border: var(--pp-b1) !important;
+
+  --vscode-foreground: var(--foreground) !important;
+  --vscode-editor-background: var(--pp-s1) !important;
+  --vscode-editor-foreground: var(--foreground) !important;
+  --vscode-editorGutter-background: var(--pp-s1) !important;
+  --vscode-sideBar-background: var(--pp-s0) !important;
+  --vscode-sideBar-foreground: var(--sidebar-foreground) !important;
+  --vscode-panel-background: var(--pp-s1) !important;
+  --vscode-titleBar-activeBackground: var(--pp-s0) !important;
+  --vscode-titleBar-activeForeground: var(--foreground) !important;
+  --vscode-editorWidget-background: var(--pp-s4) !important;
+  --vscode-editorWidget-foreground: var(--foreground) !important;
+  --vscode-editorWidget-border: var(--pp-b2) !important;
+  --vscode-editorHoverWidget-background: var(--pp-s4) !important;
+  --vscode-editorHoverWidget-foreground: var(--foreground) !important;
+  --vscode-editorHoverWidget-border: var(--pp-b2) !important;
+  --vscode-menu-background: var(--pp-s4) !important;
+  --vscode-menu-foreground: var(--foreground) !important;
+  --vscode-menu-selectionBackground: var(--pp-menu-hover) !important;
+  --vscode-menu-selectionForeground: var(--accent-foreground) !important;
+  --vscode-menu-border: var(--pp-b2) !important;
+  --vscode-quickInput-background: var(--pp-s4) !important;
+  --vscode-quickInput-foreground: var(--foreground) !important;
+  --vscode-dropdown-background: var(--pp-s4) !important;
+  --vscode-dropdown-foreground: var(--foreground) !important;
+  --vscode-dropdown-border: var(--pp-b2) !important;
+  --vscode-input-background: var(--pp-s3) !important;
+  --vscode-input-foreground: var(--foreground) !important;
+  --vscode-input-placeholderForeground: var(--placeholder) !important;
+}
+
+/* ==================== Core Shells & Splitters (with Browser Hole Protection) ==================== */
+html[data-prism-pet-theme] > body:not([data-has-browser-hole="true"]) {
+  background: var(--pp-s1) !important;
+  color: var(--foreground) !important;
+}
+
+html[data-prism-pet-theme] :is(.agy-sheet, .agy-shell, .agy-inset-shell):not([data-has-browser-hole="true"]) {
+  background: var(--pp-s1) !important;
+  color: var(--foreground) !important;
+  border-color: var(--pp-b1) !important;
+  --shell-canvas: var(--pp-s0) !important;
+}
+
+html[data-prism-pet-theme] .agy-shell :is(aside, div).bg-sidebar {
+  background-color: var(--pp-s0) !important;
+  color: var(--sidebar-foreground) !important;
+}
+
+html[data-prism-pet-theme] [data-testid="sidebar-split"] > div:nth-child(2):not([data-sash-handle]),
+html[data-prism-pet-theme] [data-testid="aux-pane-split"] > div:nth-child(2):not([data-sash-handle]) {
+  background: var(--pp-b1) !important;
+  width: 1px !important;
+}
+
+html[data-prism-pet-theme] [data-testid="tiling-splitter"] {
+  background: transparent !important;
+}
+html[data-prism-pet-theme] [data-testid="tiling-splitter"]::before {
+  background-color: var(--pp-b1) !important;
+}
+
+html[data-prism-pet-theme] [data-testid="bottom-terminal-panel"] {
+  background: var(--pp-s0) !important;
+  border-top: 1px solid var(--pp-b1) !important;
+}
+
+html[data-prism-pet-theme] [data-has-browser-hole="true"],
+html[data-prism-pet-theme] .browser-hole-ancestor[data-has-browser-hole="true"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Semantic Tailwind Surface Classes */
+html[data-prism-pet-theme] .bg-background {
+  background-color: var(--pp-s1) !important;
+  color: var(--foreground) !important;
+}
+html[data-prism-pet-theme] .bg-card {
+  background-color: var(--pp-s2) !important;
+  color: var(--foreground) !important;
+}
+html[data-prism-pet-theme] .bg-popover {
+  background-color: var(--pp-s4) !important;
+  color: var(--foreground) !important;
+}
+html[data-prism-pet-scheme="dark"] [role="tooltip"].bg-white,
+html[data-prism-pet-scheme="dark"] [role="menu"].bg-white,
+html[data-prism-pet-scheme="dark"] [data-radix-popper-content-wrapper] .bg-white {
+  background-color: var(--pp-s4) !important;
+  color: var(--foreground) !important;
+}
+
+/* ==================== S4 Floating Layer: Quote Pills, Menus, Fastpick & Tooltips ==================== */
+html[data-prism-pet-theme] .agy-selection-pill,
+html[data-prism-pet-theme] [data-testid*="selection-pill"],
+html[data-prism-pet-theme] .surface-glass,
+html[data-prism-pet-theme] .surface-opaque,
+html[data-prism-pet-theme] .agy-overlay,
+html[data-prism-pet-theme] .agy-fastpick,
+html[data-prism-pet-theme] [data-testid="fastpick"],
+html[data-prism-pet-theme] [data-testid="slash-command-menu"],
+html[data-prism-pet-theme] .agy-scroll-bottom,
+html[data-prism-pet-theme] .agy-toast {
+  background-color: var(--pp-s4) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--pp-b2) !important;
+  box-shadow: var(--pp-hi), var(--pp-shadow-float) !important;
+}
+
+html[data-prism-pet-theme] .agy-selection-pill :is(button, [role="button"], span, svg),
+html[data-prism-pet-theme] [data-testid*="selection-pill"] :is(button, [role="button"], span, svg),
+html[data-prism-pet-theme] .surface-glass :is(button, [role="button"], span, svg) {
+  color: var(--foreground) !important;
+}
+
+html[data-prism-pet-theme] .agy-selection-pill :is(button, [role="button"]):hover,
+html[data-prism-pet-theme] [data-testid*="selection-pill"] :is(button, [role="button"]):hover,
+html[data-prism-pet-theme] button.surface-opaque:hover,
+html[data-prism-pet-theme] button.surface-glass:hover,
+html[data-prism-pet-theme] .agy-scroll-bottom:hover {
+  background-color: var(--pp-menu-hover) !important;
+  color: var(--accent-foreground) !important;
+}
+
+html[data-prism-pet-theme] [role="menu"],
+html[data-prism-pet-theme] [role="listbox"],
+html[data-prism-pet-theme] [data-radix-popper-content-wrapper] > *,
+html[data-prism-pet-theme] [data-testid="permissions-menu"],
+html[data-prism-pet-theme] [data-testid="context-menu-popup"],
+html[data-prism-pet-theme] [data-testid="model-selector-menu"],
+html[data-prism-pet-theme] [data-testid="side-question-panel"] {
+  background-color: var(--pp-s4) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--pp-b2) !important;
+  box-shadow: var(--pp-hi), var(--pp-shadow-float) !important;
+}
+
+html[data-prism-pet-theme] [role="menuitem"],
+html[data-prism-pet-theme] [role="option"],
+html[data-prism-pet-theme] .agy-overlay-item,
+html[data-prism-pet-theme] [data-testid="ask-question-option"] {
+  color: var(--foreground) !important;
+}
+
+html[data-prism-pet-theme] [role="menuitem"]:hover,
+html[data-prism-pet-theme] [role="menuitem"][data-highlighted],
+html[data-prism-pet-theme] [role="option"]:hover,
+html[data-prism-pet-theme] [role="option"][data-highlighted],
+html[data-prism-pet-theme] [role="option"][aria-selected="true"],
+html[data-prism-pet-theme] .agy-overlay-item:hover,
+html[data-prism-pet-theme] [data-testid="ask-question-option"]:hover {
+  background-color: var(--pp-menu-hover) !important;
+  color: var(--accent-foreground) !important;
+}
+
+html[data-prism-pet-theme] .compact-tooltip,
+html[data-prism-pet-theme] .reactTooltipComponenttooltip,
+html[data-prism-pet-theme] [role="tooltip"] {
+  background-color: var(--pp-s4) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--pp-b2) !important;
+  box-shadow: var(--pp-hi), var(--pp-shadow-float) !important;
+}
+
+/* ==================== S3 Focal Layer: User Prompt Bubbles (Triple-Layer Unified) & Composer ==================== */
+html[data-prism-pet-theme] [data-testid="user-input-step"] {
+  --card: var(--pp-bubble-bg) !important;
+  --color-card: var(--pp-bubble-bg) !important;
+  --card-border: transparent !important;
+  --color-card-border: transparent !important;
+}
+
+/* Eliminate the native outer `.agy-user-bubble-frame` double-border clash! */
+html[data-prism-pet-theme] .agy-user-bubble-frame {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 15px !important;
+}
+
+html[data-prism-pet-theme] [data-testid="user-message-bubble"],
+html[data-prism-pet-theme] .agy-user-bubble {
+  border-radius: 15px !important;
+  padding: 10px 15px !important;
+  background-color: var(--pp-bubble-bg) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--pp-bubble-border) !important;
+  box-shadow: var(--pp-bubble-shadow) !important;
+}
+
+html[data-prism-pet-theme] .surface-composer-card {
+  border-radius: 16px !important;
+  border: 1px solid var(--pp-b2) !important;
+  background-color: var(--pp-s3) !important;
+  color: var(--foreground) !important;
+  box-shadow: var(--pp-hi), var(--pp-card-shadow) !important;
+}
+
+html[data-prism-pet-theme] .agy-floating-composer-pill {
+  border-radius: 20px !important;
+}
+
+/* ==================== S1 & S2 Editorial Reading Flow: Borderless AI Prose + S2 Inlaid Blocks ==================== */
+/* AI prose flows directly on the serene S1 reading sheet (ZERO fragmented wrapper boxes!) */
+html[data-prism-pet-theme] :is([data-testid="planner-response-text"], [data-testid="agent-response"], [data-testid="artifact-view"]) :is(p, li) {
+  line-height: 1.7;
+  letter-spacing: 0.004em;
+}
+
+html[data-prism-pet-theme] blockquote,
+html[data-prism-pet-theme] .markdown-alert {
+  border-left: 2.5px solid var(--primary) !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 6%, var(--pp-hover)), transparent 92%) !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 6px 14px !important;
+  color: var(--secondary-foreground) !important;
+}
+
+html[data-prism-pet-theme] pre,
+html[data-prism-pet-theme] code,
+html[data-prism-pet-theme] .code-block {
+  font-family: var(--pp-mono) !important;
+}
+
+html[data-prism-pet-theme] :is(pre, pre > div:is(.border, .bg-muted)) {
+  border-radius: var(--pp-r-md) !important;
+  border: 1px solid var(--pp-b1) !important;
+  background-color: var(--pp-s2) !important;
+  box-shadow: var(--pp-hi) !important;
+}
+
+html[data-prism-pet-theme] :not(pre) > code {
+  background-color: var(--pp-pill-bg) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--pp-b1) !important;
+  border-radius: 5px !important;
+  padding: 1px 5px !important;
+}
+
+html[data-prism-pet-theme] kbd,
+html[data-prism-pet-theme] .agy-shortcut-keycap {
+  background-color: var(--pp-s2) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--pp-b2) !important;
+  border-radius: 5px !important;
+  box-shadow: var(--pp-hi), inset 0 -1px 0 var(--pp-b1) !important;
+}
+
+html[data-prism-pet-theme] .agy-md-table.md-table-frame,
+html[data-prism-pet-theme] .md-table-host > .md-table-scroll {
+  border-radius: var(--pp-r-md) !important;
+  border: 1px solid var(--pp-b1) !important;
+  background-color: var(--pp-s2) !important;
+  box-shadow: var(--pp-hi) !important;
+}
+html[data-prism-pet-theme] table th {
+  background-color: color-mix(in srgb, var(--foreground) 4.5%, var(--pp-s2)) !important;
+  color: var(--foreground) !important;
+  border-color: var(--pp-b1) !important;
+}
+html[data-prism-pet-theme] table td {
+  border-color: var(--pp-b1) !important;
+}
+
+/* ==================== Deep Cohesion Layer (`data-prism-pet-cards="1"`): Native Sidebar & Stream Cards ==================== */
+/* 1) Left Sidebar Top Navigation, Section Headers & Authentic `.agy-sidebar-row` / `.agy-row-actions` */
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="new-conversation-button"], [data-testid="automations-button"], [data-testid="sidebar-navigation-items"] :is(button, a), button[data-testid="project-header"]) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  color: var(--secondary-foreground) !important;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="new-conversation-button"], [data-testid="automations-button"], [data-testid="sidebar-navigation-items"] :is(button, a), button[data-testid="project-header"]):hover {
+  background: var(--pp-hover) !important;
+  color: var(--foreground) !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="section-header"], [data-testid="pinned-section-header"], [data-testid="coordinator-section-header"]) {
+  background: transparent !important;
+  color: var(--muted-foreground) !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-row-sidebar"], .agy-sidebar-row, [data-testid="conversation-row-history"]) {
+  --pp-row-bg: var(--pp-s0);
+  border-radius: 9px !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--muted-foreground) !important;
+  transition: background-color 0.15s ease, color 0.14s ease, box-shadow 0.15s ease;
+}
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-row-sidebar"], .agy-sidebar-row)::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Harmonize right-end hover action fade tray so it NEVER flashes an un-themed rectangular patch! */
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-row-sidebar"], .agy-sidebar-row, [data-testid="conversation-row-history"]) .agy-row-actions {
+  background: linear-gradient(90deg, transparent, var(--pp-row-bg, var(--pp-s0)) 32%, var(--pp-row-bg, var(--pp-s0))) !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-row-sidebar"], .agy-sidebar-row, [data-testid="conversation-row-history"]):hover:not([data-selected="true"]) {
+  --pp-row-bg: var(--pp-hover-solid);
+  background-color: var(--pp-hover) !important;
+  color: var(--foreground) !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-row-sidebar"], .agy-sidebar-row, [data-testid="conversation-row-history"])[data-selected="true"] {
+  --pp-row-bg: var(--pp-s2);
+  position: relative !important;
+  background-color: var(--pp-s2) !important;
+  background-image: radial-gradient(64% 135% at 0% 50%, color-mix(in srgb, var(--primary) 8.5%, transparent), transparent 72%) !important;
+  box-shadow: var(--pp-hi), inset 0 0 0 1px var(--pp-b2), var(--pp-card-shadow) !important;
+  color: var(--foreground) !important;
+  font-weight: 500 !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-row-sidebar"], .agy-sidebar-row, [data-testid="conversation-row-history"])[data-selected="true"]::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 6px auto 6px 4px !important;
+  width: 2.5px !important;
+  border-radius: 999px !important;
+  background: var(--primary) !important;
+  pointer-events: none !important;
+}
+
+/* 2) Right Stream S2 Embedded Cards: Step Plan, Artifacts, Takeover, File Pills & Collapsible Tool/Thought Rows */
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="step-plan"], [data-testid="artifact-card"], [data-testid="bubble-artifact-card"], .artifact-card, .agy-card, .agy-callout, .agy-tip-card, .agy-sidebar-raised, [data-testid="queued-messages-card"], [data-testid="interaction-takeover-card"], [data-testid="running-items-panel"]) {
+  background-color: var(--pp-s2) !important;
+  border: 1px solid var(--pp-b2) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--pp-hi), var(--pp-card-shadow) !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] [data-testid="changed-files-card-header"] + div > div {
+  background-color: var(--pp-s2) !important;
+  border: 1px solid var(--pp-b1) !important;
+  border-radius: 10px !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="entity-pill"], .inline-pill, [data-testid="attached-context-pill"], [data-testid="input-attachment"], [data-testid="user-message-document-chip"]) {
+  background-color: var(--pp-pill-bg) !important;
+  border: 1px solid var(--pp-b1) !important;
+  color: var(--foreground) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--pp-hi) !important;
+}
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="entity-pill"], .inline-pill):hover {
+  background-color: var(--pp-hover) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--pp-b2)) !important;
+}
+
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="worked-for-collapsible"], [data-testid="thinking-collapsible-trigger"], [data-testid="tool-group-collapsible"]) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  color: var(--muted-foreground) !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="worked-for-collapsible"], [data-testid="thinking-collapsible-trigger"], [data-testid="tool-group-collapsible"]):hover {
+  background: var(--pp-hover) !important;
+  color: var(--foreground) !important;
+}
+html[data-prism-pet-theme][data-prism-pet-cards="1"] [data-testid="thinking-collapsible-trigger"][aria-expanded="true"] + div {
+  border-left: 1.5px solid color-mix(in srgb, var(--primary) 36%, transparent) !important;
+  padding-left: 11px !important;
+  margin-left: 7px !important;
+}
+
+/* Right-Edge Turn Navigator Ticks */
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-navigator-turn"], [data-testid="conversation-navigator-group"]) > span {
+  background: color-mix(in srgb, var(--primary) 28%, var(--muted-foreground)) !important;
+}
+html[data-prism-pet-theme][data-prism-pet-cards="1"] :is([data-testid="conversation-navigator-turn"], [data-testid="conversation-navigator-group"]):is(:hover, [aria-current="true"], [data-active="true"], [data-selected="true"], [data-state="active"]) > span {
+  background: var(--primary) !important;
+}
+
+/* ==================== Subtle Scrollbars & Selection ==================== */
+html[data-prism-pet-theme] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html[data-prism-pet-theme] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-prism-pet-theme] ::-webkit-scrollbar-thumb {
+  background: var(--pp-scroll);
+  border-radius: 999px;
+}
+html[data-prism-pet-theme] ::-webkit-scrollbar-thumb:hover {
+  background: var(--pp-scroll-hover);
+}
+
+html[data-prism-pet-theme] [data-testid="overlay-scrollbar-thumb"],
+html[data-prism-pet-theme] [data-testid="vertical-scrollbar-thumb"],
+html[data-prism-pet-theme] [data-testid="horizontal-scrollbar-thumb"] {
+  background: var(--pp-scroll) !important;
+  border-radius: 999px !important;
+}
+
+html[data-prism-pet-theme] ::selection {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+}
